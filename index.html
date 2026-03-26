@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Katarya Herbals — Purely Better</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8A45A;
+    --gold-light: #E2C27A;
+    --gold-pale: #F5ECD4;
+    --dark: #0A0A08;
+    --dark2: #111110;
+    --dark3: #1A1A17;
+    --cream: #FAF6EE;
+    --cream2: #F0E8D6;
+    --green: #2D4A2E;
+    --green2: #3D6B3E;
+    --text-muted: #7A7060;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  .nav-backdrop { display: none; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ========= CURSOR ========= */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.18s, width 0.3s, height 0.3s, opacity 0.3s;
+    transform: translate(-14px, -14px);
+  }
+
+  /* ========= NAVBAR ========= */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 60px;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: transparent;
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,8,0.95);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 rgba(200,164,90,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 1px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  nav.nav-open .nav-toggle span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  nav.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+  nav.nav-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* ========= HERO ========= */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0A1408 0%, #0D1E0E 40%, #0A0A08 100%);
+  }
+  .hero-orbs {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: orbFloat 12s ease-in-out infinite;
+  }
+  .orb1 { width: 500px; height: 500px; background: #2D5A1E; top: -100px; right: -100px; animation-delay: 0s; }
+  .orb2 { width: 350px; height: 350px; background: #5A4010; top: 50%; left: 30%; animation-delay: -4s; }
+  .orb3 { width: 250px; height: 250px; background: #1E3D10; bottom: -50px; left: -50px; animation-delay: -8s; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -40px) scale(1.05); }
+    66% { transform: translate(-20px, 30px) scale(0.95); }
+  }
+
+  /* SVG botanical lines */
+  .hero-botanical {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 55%;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px;
+    max-width: 700px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(200,164,90,0.4);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 32px;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-size: 16px; font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    max-width: 460px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    animation: fadeUp 0.8s ease 0.45s both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 16px 36px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,164,90,0.4); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 16px 36px;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer; text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-product-ring {
+    position: relative; width: 520px; height: 520px;
+  }
+  .ring-outer {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(200,164,90,0.15);
+    animation: rotateSlow 30s linear infinite;
+  }
+  .ring-inner {
+    position: absolute; inset: 40px;
+    border-radius: 50%;
+    border: 1px dashed rgba(200,164,90,0.2);
+    animation: rotateSlow 20s linear infinite reverse;
+  }
+  @keyframes rotateSlow { to { transform: rotate(360deg); } }
+
+  .ring-dot {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform-origin: center;
+  }
+
+  .hero-product-card {
+    position: absolute; inset: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(45,74,46,0.2), rgba(10,10,8,0.8));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(200,164,90,0.2);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    animation: floatUp 6s ease-in-out infinite;
+    cursor: pointer; overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+  .hero-product-card:visited { color: inherit; }
+  .hero-product-card * { text-decoration: none; }
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-product-card img {
+    width: 200px; height: 200px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 60px rgba(0,0,0,0.6));
+  }
+  .hero-product-name {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--white); font-size: 20px;
+    margin-top: 8px; letter-spacing: 1px;
+  }
+  .hero-product-tag {
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* Floating product pills */
+  .float-pill {
+    position: absolute;
+    background: rgba(10,10,8,0.85);
+    border: 1px solid rgba(200,164,90,0.3);
+    backdrop-filter: blur(12px);
+    border-radius: 100px;
+    padding: 10px 18px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--white);
+    animation: floatUp 5s ease-in-out infinite;
+  }
+  .float-pill.p1 { top: 80px; right: 20px; animation-delay: -1s; }
+  .float-pill.p2 { bottom: 100px; right: 0; animation-delay: -2.5s; }
+  .float-pill.p3 { top: 45%; right: -20px; animation-delay: -4s; }
+  .float-pill-icon { font-size: 16px; }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 80px;
+    display: flex; align-items: center; gap: 12px;
+    color: rgba(255,255,255,0.4);
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    animation: fadeUp 0.8s ease 0.8s both;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(200,164,90,0.6));
+    animation: scaleIn 1.5s ease 1s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* ========= TRUST STRIP ========= */
+  .trust-strip {
+    background: var(--dark);
+    border-top: 1px solid rgba(200,164,90,0.15);
+    border-bottom: 1px solid rgba(200,164,90,0.15);
+    padding: 20px 0;
+    overflow: hidden;
+  }
+  .trust-track {
+    display: flex; gap: 60px;
+    animation: marquee 25s linear infinite;
+    width: max-content;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    white-space: nowrap;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .trust-item-icon { color: var(--gold); font-size: 14px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ========= SECTION COMMON ========= */
+  section { padding: 120px 80px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; width: 30px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 300; line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 15px; font-weight: 300;
+    color: var(--text-muted); line-height: 1.8;
+    max-width: 520px;
+  }
+
+  /* ========= ABOUT / PHILOSOPHY ========= */
+  .philosophy {
+    background: var(--dark);
+    position: relative; overflow: hidden;
+  }
+  .philosophy-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .philosophy-left .section-title { color: var(--white); }
+  .philosophy-left .section-sub { color: rgba(255,255,255,0.5); }
+  .philosophy-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 32px; margin-top: 48px;
+  }
+  .stat-card {
+    border: 1px solid rgba(200,164,90,0.2);
+    padding: 28px;
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: var(--gold); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+  .philosophy-right {
+    position: relative;
+  }
+  .philosophy-image-stack {
+    position: relative; height: 560px;
+  }
+  .phil-img-main {
+    position: absolute; right: 0; top: 0;
+    width: 78%; height: 78%;
+    background: linear-gradient(135deg, var(--green), var(--dark3));
+    border: 1px solid rgba(200,164,90,0.2);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .phil-img-accent {
+    position: absolute; left: 0; bottom: 0;
+    width: 52%; height: 52%;
+    background: linear-gradient(135deg, #1A2A0E, #2D4A2E);
+    border: 1px solid rgba(200,164,90,0.3);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .phil-label {
+    position: absolute; left: 30px; top: 30px; z-index: 3;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 8px 20px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+  }
+
+  /* ========= PRODUCTS ========= */
+  .products { background: var(--cream); }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .product-card {
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .product-card:hover { z-index: 10; transform: scale(1.02); }
+  .product-card.featured {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .product-img-wrap {
+    aspect-ratio: 1;
+    background: var(--cream2);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product-card.featured .product-img-wrap { aspect-ratio: auto; height: 380px; }
+  .product-img-wrap svg {
+    width: 65%; height: 65%;
+    transition: transform 0.6s;
+  }
+  .product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s;
+  }
+  .product-card:hover .product-img-wrap svg,
+  .product-card:hover .product-img-wrap img { transform: scale(1.08) translateY(-4px); }
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,8,0.7), transparent);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end; padding: 24px;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-quick-buy {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 10px 20px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    border: none; cursor: pointer;
+    transform: translateY(10px);
+    transition: transform 0.3s 0.1s;
+  }
+  .product-card:hover .product-quick-buy { transform: translateY(0); }
+  .product-info { padding: 20px 20px 24px; }
+  .product-card.featured .product-info { padding: 28px; }
+  .product-category {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .product-card.featured .product-name { font-size: 28px; }
+  .product-desc {
+    font-size: 13px; color: var(--text-muted);
+    font-weight: 300; margin-bottom: 12px;
+  }
+  .product-price {
+    font-size: 18px; font-weight: 600;
+    color: var(--dark);
+  }
+  .product-badge {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  /* ========= INGREDIENTS / NATURE ========= */
+  .nature {
+    background: var(--dark3);
+    position: relative; overflow: hidden;
+  }
+  .nature::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(45,74,46,0.3), transparent 60%);
+  }
+  .nature-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .ingredient-wheel {
+    --wheel-size: 460px;
+    --item-size: 100px;
+    --orbit-pad: 18px;
+    --orbit-radius: calc((var(--wheel-size) / 2) - (var(--item-size) / 2) - var(--orbit-pad));
+    position: relative;
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+    margin: 0 auto;
+  }
+  .wheel-orbit {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    animation: wheelOrbit 36s linear infinite;
+    transform-origin: 50% 50%;
+  }
+  .wheel-item-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: wheelCounter 36s linear infinite;
+    transform-origin: 50% 50%;
+  }
+
+  @keyframes wheelOrbit { to { transform: rotate(360deg); } }
+  @keyframes wheelCounter { to { transform: rotate(-360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wheel-orbit, .wheel-item-inner { animation: none !important; }
+  }
+  .wheel-center {
+    position: absolute; inset: 30%;
+    background: linear-gradient(135deg, var(--green2), var(--green));
+    border-radius: 50%;
+    border: 2px solid rgba(200,164,90,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    z-index: 3;
+  }
+  .wheel-center-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--white); text-align: center;
+    font-style: italic;
+  }
+  .wheel-item {
+    position: absolute;
+    width: var(--item-size);
+    height: var(--item-size);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,164,90,0.2);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--orbit-radius)));
+    transform-origin: 50% 50%;
+    font-size: 11px; color: rgba(255,255,255,0.7);
+    letter-spacing: 1px; text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .wheel-item:hover {
+    background: rgba(200,164,90,0.15);
+    border-color: var(--gold);
+    color: var(--white);
+  }
+  .wheel-icon { font-size: 24px; margin-bottom: 4px; }
+  .wheel-item-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(calc(-1 * var(--angle)));
+  }
+
+  .nature-right .section-title { color: var(--white); }
+  .nature-right .section-sub { color: rgba(255,255,255,0.5); }
+  .ingredient-list { margin-top: 48px; }
+  .ingredient-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(200,164,90,0.1);
+  }
+  .ingredient-item:last-child { border-bottom: none; }
+  .ingredient-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+    color: rgba(200,164,90,0.3);
+    line-height: 1;
+    min-width: 50px;
+  }
+  .ingredient-text h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--white);
+    margin-bottom: 4px;
+  }
+  .ingredient-text p { font-size: 13px; color: rgba(255,255,255,0.4); font-weight: 300; line-height: 1.7; }
+
+  /* ========= HOW IT WORKS ========= */
+  .how-it-works { background: var(--cream); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin-top: 64px;
+    position: relative;
+  }
+  .step-card {
+    background: var(--white);
+    padding: 48px 32px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+  }
+  .step-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .step-card:hover::after { transform: scaleX(1); }
+  .step-card:hover { background: var(--dark); }
+  .step-card:hover .step-num, .step-card:hover .step-title { color: var(--white); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 300;
+    color: var(--gold-pale);
+    line-height: 1; margin-bottom: 16px;
+    transition: color 0.4s;
+  }
+  .step-icon { font-size: 36px; margin-bottom: 20px; }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; margin-bottom: 12px;
+    transition: color 0.4s;
+  }
+  .step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+  .step-card:hover .step-desc { color: rgba(255,255,255,0.5); }
+
+  /* ========= TESTIMONIALS ========= */
+  .testimonials { background: var(--dark2); padding: 120px 80px; overflow: hidden; }
+  .testimonials-header { margin-bottom: 64px; }
+  .testimonials-header .section-title { color: var(--white); }
+  .testi-track-wrap { overflow: hidden; position: relative; }
+  .testi-track {
+    display: flex; gap: 24px;
+    animation: testimonialScroll 35s linear infinite;
+    width: max-content;
+  }
+  .testi-track:hover { animation-play-state: paused; }
+  @keyframes testimonialScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .testi-card {
+    min-width: 380px; max-width: 380px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,164,90,0.15);
+    padding: 36px;
+    flex-shrink: 0;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(200,164,90,0.5); }
+  .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 20px; letter-spacing: 2px; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 300; font-style: italic;
+    color: rgba(255,255,255,0.8); line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .testi-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--green2));
+    border: 1px solid rgba(200,164,90,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--gold);
+  }
+  .testi-name { font-size: 14px; color: var(--white); font-weight: 500; }
+  .testi-loc { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 2px; }
+
+  /* ========= WHY KATARYA ========= */
+  .why { background: var(--cream2); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 80px; align-items: start;
+  }
+  .why-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 40px;
+  }
+  .why-card {
+    background: var(--white);
+    padding: 36px 28px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .why-card:hover { border-bottom-color: var(--gold); }
+  .why-icon { font-size: 32px; margin-bottom: 16px; }
+  .why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; margin-bottom: 8px;
+  }
+  .why-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ========= CTA BANNER ========= */
+  .cta-banner {
+    background: var(--dark);
+    padding: 100px 80px;
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(45,74,46,0.3), transparent 60%);
+  }
+  .cta-banner .section-label { justify-content: center; }
+  .cta-banner .section-label::before { display: none; }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 70px);
+    font-weight: 300; color: var(--white);
+    line-height: 1.15; margin-bottom: 24px;
+  }
+  .cta-title em { color: var(--gold); font-style: italic; }
+  .cta-sub {
+    font-size: 15px; color: rgba(255,255,255,0.5);
+    max-width: 460px; margin: 0 auto 48px;
+    line-height: 1.8;
+  }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; position: relative; z-index: 1; }
+
+  /* ========= INSTAGRAM STRIP ========= */
+  .insta { background: var(--dark3); padding: 80px; }
+  .insta-header {
+    text-align: center; margin-bottom: 48px;
+  }
+  .insta-header .section-label { justify-content: center; }
+  .insta-header .section-label::before { display: none; }
+  .insta-header .section-title { color: var(--white); }
+  .insta-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .insta-item {
+    aspect-ratio: 1;
+    overflow: hidden; cursor: pointer;
+    position: relative;
+  }
+  .insta-bg {
+    width: 100%; height: 100%;
+    transition: transform 0.5s;
+  }
+  .insta-item:hover .insta-bg { transform: scale(1.08); }
+  .insta-over {
+    position: absolute; inset: 0;
+    background: rgba(10,10,8,0.5);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .insta-item:hover .insta-over { opacity: 1; }
+
+  /* ========= FOOTER ========= */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(200,164,90,0.15);
+    padding: 80px 80px 40px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 600;
+    color: var(--white); letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 13px; color: rgba(255,255,255,0.4);
+    font-style: italic; font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 28px;
+  }
+  .footer-contact {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    line-height: 2.2;
+  }
+  .footer-contact a { color: var(--gold); text-decoration: none; }
+  .footer-col h5 {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li {
+    font-size: 13px; color: rgba(255,255,255,0.45);
+    margin-bottom: 10px; transition: color 0.3s; cursor: pointer;
+  }
+  .footer-col li:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: rgba(255,255,255,0.3);
+  }
+  .social-links { display: flex; gap: 16px; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,164,90,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; cursor: pointer;
+    transition: all 0.3s;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ========= SCROLL REVEAL ========= */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ========= FLOATING WHATSAPP ========= */
+  .whatsapp-float {
+    position: fixed; bottom: 32px; right: 32px;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    animation: pulse 2.5s ease-in-out infinite;
+    text-decoration: none;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7), 0 0 0 10px rgba(37,211,102,0.1); }
+  }
+
+  /* ========= PRODUCT SVGs ========= */
+  .svg-bottle { filter: drop-shadow(0 15px 35px rgba(0,0,0,0.3)); }
+
+  /* ========= HERO OIL SCROLL ANIMATION ========= */
+  .hero-product-card { will-change: transform; }
+  .product-anim {
+    position: relative;
+    width: 200px;
+    height: 260px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 4px;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .product-anim .bottle,
+  .product-anim .cap,
+  .product-anim .liquid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transform: translateZ(0);
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+  .product-anim svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* Liquid now lives INSIDE .bottle (so it follows bottle tilt). */
+  .product-anim .bottle { z-index: 2; }
+  .product-anim .bottle .liquid {
+    z-index: 3;
+    opacity: 0;
+    filter: drop-shadow(0 10px 22px rgba(58, 138, 72, 0.22));
+  }
+  .product-anim .cap { z-index: 3; }
+  .oil-glow {
+    filter: drop-shadow(0 0 18px rgba(63, 180, 92, 0.25))
+            drop-shadow(0 10px 28px rgba(63, 180, 92, 0.18));
+  }
+
+  /* ========= TOP SELLING (UNIQUE LISTING STYLE) ========= */
+  .top-selling {
+    background: radial-gradient(ellipse at 20% 10%, rgba(45, 74, 46, 0.10), transparent 45%),
+                radial-gradient(ellipse at 85% 35%, rgba(200, 164, 90, 0.14), transparent 55%),
+                linear-gradient(180deg, var(--cream) 0%, #F3ECDD 100%);
+    border-top: 1px solid rgba(200,164,90,0.16);
+    border-bottom: 1px solid rgba(200,164,90,0.16);
+  }
+  .top-selling-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 44px;
+  }
+  .top-selling-kicker {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .top-selling-kicker::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .top-selling-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .top-selling-sub {
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.85;
+    max-width: 56ch;
+  }
+  .ts-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+  .ts-feature {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(10,10,8,0.84), rgba(45,74,46,0.35));
+    border: 1px solid rgba(200,164,90,0.26);
+    box-shadow: 0 24px 90px rgba(10,10,8,0.18);
+    text-decoration: none;
+    color: inherit;
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  .ts-feature::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: radial-gradient(900px 420px at 20% 20%, rgba(200,164,90,0.18), transparent 55%),
+                radial-gradient(520px 260px at 85% 65%, rgba(63,180,92,0.16), transparent 60%);
+    pointer-events: none;
+  }
+  .ts-feature-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    min-height: 420px;
+  }
+  .ts-feature-copy {
+    padding: 34px 34px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .ts-badge {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,164,90,0.25);
+    color: rgba(255,255,255,0.85);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .ts-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block; }
+  .ts-feature h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.15;
+  }
+  .ts-feature p {
+    color: rgba(255,255,255,0.62);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 46ch;
+  }
+  .ts-meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .ts-price {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .ts-chip {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(10,10,8,0.25);
+  }
+  .ts-feature-media {
+    position: relative;
+    padding: 24px 24px 24px 0;
+    display: grid;
+    place-items: center;
+  }
+  .ts-feature-media::after {
+    content: '';
+    position: absolute;
+    inset: 24px 24px 24px 0;
+    border-radius: 16px;
+    background: radial-gradient(closest-side at 50% 55%, rgba(63, 180, 92, 0.25), transparent 65%),
+                linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .ts-feature-media img {
+    position: relative;
+    z-index: 1;
+    width: min(82%, 360px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 30px 80px rgba(0,0,0,0.45));
+    transform: translateZ(0);
+  }
+  .ts-feature:hover { transform: translateY(-4px); }
+  .ts-list {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ts-item {
+    text-decoration: none;
+    color: inherit;
+    border-radius: 16px;
+    padding: 16px;
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(200,164,90,0.18);
+    backdrop-filter: blur(10px);
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 14px;
+    align-items: center;
+    transition: transform 0.35s, border-color 0.35s, background 0.35s;
+    will-change: transform;
+  }
+  .ts-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(200,164,90,0.42);
+    background: rgba(255,255,255,0.82);
+  }
+  .ts-thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(45,74,46,0.16), rgba(200,164,90,0.10));
+    border: 1px solid rgba(10,10,8,0.08);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .ts-thumb img { width: 92%; height: 92%; object-fit: contain; }
+  .ts-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .ts-item p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .ts-item .ts-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .ts-item .ts-row span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .ts-item .ts-row small {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: rgba(45,74,46,0.9);
+  }
+
+  /* ========= DEAL OF THE DAY (UNIQUE LISTING STYLE) ========= */
+  .deal {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .deal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(900px 420px at 20% 20%, rgba(63,180,92,0.16), transparent 60%),
+      radial-gradient(700px 420px at 75% 35%, rgba(200,164,90,0.16), transparent 60%),
+      radial-gradient(900px 500px at 55% 120%, rgba(255,255,255,0.05), transparent 65%);
+    pointer-events: none;
+  }
+  .deal-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    align-items: stretch;
+  }
+  .deal-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 28px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,164,90,0.18);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 26px 110px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+  .deal-card::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: conic-gradient(from 210deg,
+      rgba(200,164,90,0.0),
+      rgba(200,164,90,0.32),
+      rgba(63,180,92,0.28),
+      rgba(200,164,90,0.0));
+    opacity: 0.65;
+    filter: blur(18px);
+    pointer-events: none;
+  }
+  .deal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .deal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(10,10,8,0.35);
+    color: rgba(255,255,255,0.85);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .deal-pill i { width: 8px; height: 8px; border-radius: 50%; background: rgba(63,180,92,0.9); display: inline-block; box-shadow: 0 0 0 6px rgba(63,180,92,0.14); }
+  .deal-title {
+    position: relative;
+    z-index: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 56px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 10px;
+  }
+  .deal-sub {
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    line-height: 1.85;
+    max-width: 58ch;
+  }
+  .deal-price-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .deal-price {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.4px;
+  }
+  .deal-was {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: line-through;
+  }
+  .deal-off {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.78);
+    padding: 10px 12px;
+    border-radius: 999px;
+    background: rgba(63,180,92,0.12);
+    border: 1px solid rgba(63,180,92,0.28);
+  }
+  .deal-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .deal-media {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.10);
+    display: grid;
+    place-items: center;
+    min-height: 420px;
+  }
+  .deal-media img {
+    width: min(78%, 420px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 40px 120px rgba(0,0,0,0.55));
+    transform: translateZ(0);
+  }
+
+  @media (max-width: 992px) {
+    .top-selling-head { align-items: flex-start; flex-direction: column; }
+    .ts-grid { grid-template-columns: 1fr; }
+    .ts-feature-inner { grid-template-columns: 1fr; }
+    .ts-feature-media { padding: 0 24px 28px; }
+    .ts-feature-media::after { inset: 0 24px 28px; }
+    .ts-list { grid-template-rows: none; grid-template-columns: 1fr; }
+    .deal-wrap { grid-template-columns: 1fr; }
+    .deal-media { min-height: 360px; }
+  }
+
+  @media (max-width: 640px) {
+    .ts-feature-copy { padding: 24px 22px 20px; }
+    .deal-card { padding: 22px; }
+  }
+
+  /* ========= RESPONSIVE ========= */
+  @media (pointer: coarse) {
+    .cursor, .cursor-ring { display: none !important; }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .product-overlay {
+      opacity: 1;
+      background: linear-gradient(to top, rgba(10,10,8,0.65), transparent 55%);
+    }
+    .product-quick-buy { transform: translateY(0); }
+    .product-card:hover { transform: none; }
+    .product-card:active { transform: scale(0.99); }
+  }
+
+  @media (max-width: 1200px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-card.featured {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+    .product-card.featured .product-img-wrap { aspect-ratio: 16 / 10; height: auto; min-height: 260px; }
+    .why-grid { grid-template-columns: 1fr; gap: 48px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+
+  @media (max-width: 992px) {
+    html { scroll-padding-top: 76px; }
+
+    nav {
+      padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+      height: 64px;
+    }
+    .nav-logo { font-size: 24px; letter-spacing: 1px; }
+    .nav-toggle { display: flex; }
+    .nav-links {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(100%, 340px);
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      padding: max(80px, env(safe-area-inset-top)) 28px 32px max(24px, env(safe-area-inset-bottom));
+      flex-direction: column;
+      gap: 0;
+      align-items: stretch;
+      background: rgba(10, 10, 8, 0.98);
+      backdrop-filter: blur(20px);
+      box-shadow: -12px 0 48px rgba(0,0,0,0.45);
+      transform: translateX(104%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1001;
+      list-style: none;
+    }
+    nav.nav-open .nav-links { transform: translateX(0); }
+    .nav-links li {
+      border-bottom: 1px solid rgba(200, 164, 90, 0.12);
+    }
+    .nav-links a {
+      display: block;
+      padding: 16px 0;
+      font-size: 14px;
+    }
+    .nav-links .nav-cta {
+      margin-top: 12px;
+      text-align: center;
+      border-radius: 2px;
+    }
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    nav.nav-open .nav-backdrop {
+      display: block;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    section { padding: 72px max(20px, env(safe-area-inset-left)) 72px max(20px, env(safe-area-inset-right)); }
+    .testimonials { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+    .hero-content { padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right)); }
+
+    .hero {
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 72px;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .hero-botanical { width: 100%; opacity: 0.05; top: 10%; }
+    .hero-content {
+      max-width: none;
+      text-align: center;
+      padding-top: 24px;
+    }
+    .hero-badge { margin-left: auto; margin-right: auto; }
+    .hero-subtitle { margin-left: auto; margin-right: auto; }
+    .hero-actions {
+      flex-direction: column;
+      width: 100%;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-actions .btn-primary,
+    .hero-actions .btn-outline { width: 100%; text-align: center; box-sizing: border-box; }
+    .hero-right {
+      position: relative;
+      width: 100%;
+      right: auto;
+      top: auto;
+      bottom: auto;
+      padding: 36px 0 72px;
+      flex-shrink: 0;
+    }
+    .hero-product-ring {
+      width: min(72vw, 340px);
+      height: min(72vw, 340px);
+      margin: 0 auto;
+    }
+    .hero-product-card { inset: min(12%, 48px); }
+    .hero-product-card img { width: min(45vw, 160px); height: min(45vw, 160px); }
+    .float-pill { padding: 8px 14px; font-size: 11px; }
+    .float-pill.p1 { top: 8%; right: 8%; }
+    .float-pill.p2 { bottom: 12%; right: 6%; }
+    .float-pill.p3 { display: none; }
+    .hero-scroll {
+      left: 0;
+      right: 0;
+      width: max-content;
+      margin-left: auto;
+      margin-right: auto;
+      bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    .philosophy-grid,
+    .nature-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .philosophy-image-stack {
+      height: min(70vw, 420px);
+      max-height: 480px;
+    }
+    .phil-label { left: 16px; top: 16px; font-size: 10px; padding: 6px 14px; }
+
+    .ingredient-wheel {
+      --wheel-size: min(100%, 380px);
+      --item-size: clamp(72px, 18vw, 100px);
+      --orbit-pad: 14px;
+      max-width: 420px;
+      max-height: 420px;
+    }
+    .wheel-item { font-size: 10px; }
+    .wheel-icon { font-size: 20px; }
+
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .step-card { padding: 32px 22px; }
+    .step-num { font-size: 48px; }
+
+    .cta-banner {
+      padding: 72px max(20px, env(safe-area-inset-left)) 72px max(20px, env(safe-area-inset-right));
+    }
+    .cta-actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-actions .btn-primary,
+    .cta-actions .btn-outline { width: 100%; text-align: center; box-sizing: border-box; }
+
+    .insta { padding: 56px max(20px, env(safe-area-inset-left)) 56px max(20px, env(safe-area-inset-right)); }
+    .insta-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+
+    footer {
+      padding: 56px max(20px, env(safe-area-inset-left)) max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-right));
+    }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+    .footer-bottom {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .products-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .products-header .btn-outline { width: 100%; text-align: center; box-sizing: border-box; max-width: 320px; }
+
+    .whatsapp-float {
+      bottom: max(20px, env(safe-area-inset-bottom));
+      right: max(16px, env(safe-area-inset-right));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .product-card.featured { grid-column: span 1; }
+    .product-card.featured .product-name { font-size: 22px; }
+
+    .philosophy-stats { grid-template-columns: 1fr; gap: 16px; }
+    .stat-num { font-size: 40px; }
+    .stat-card { padding: 20px; }
+
+    .process-steps { grid-template-columns: 1fr; }
+
+    .why-features { grid-template-columns: 1fr; }
+
+    .testi-card {
+      min-width: min(340px, calc(100vw - 48px));
+      max-width: min(340px, calc(100vw - 48px));
+      padding: 28px 22px;
+    }
+    .testi-text { font-size: 16px; }
+
+    .insta-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .footer-grid { grid-template-columns: 1fr; }
+
+    .trust-track { gap: 36px; }
+    .trust-item { font-size: 11px; letter-spacing: 1.2px; }
+
+    .section-title { font-size: clamp(28px, 9vw, 42px); }
+    .hero-title { font-size: clamp(40px, 11vw, 52px); }
+  }
+
+  /* Mobile: simplify the hero scroll animation (no liquid) */
+  @media (hover: none) and (pointer: coarse), (max-width: 640px) {
+    .product-anim { width: min(54vw, 220px); height: min(70vw, 280px); }
+    .product-anim .liquid { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    .nav-logo { font-size: 22px; }
+    .btn-primary, .btn-outline { padding: 14px 24px; font-size: 12px; }
+    .hero-product-ring {
+      width: min(78vw, 300px);
+      height: min(78vw, 300px);
+    }
+    .float-pill.p2 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919633417774" class="whatsapp-float" target="_blank">💬</a>
+
+<!-- ========= NAVBAR ========= -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Katar<span>ya</span></a>
+  <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="nav-backdrop" id="navBackdrop" aria-hidden="true"></span>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="tel:+919633417774" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- ========= HERO ========= -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <!-- SVG Botanical background -->
+  <svg class="hero-botanical" viewBox="0 0 800 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M400 100 Q600 200 700 400 Q800 600 600 800" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M300 50 Q500 150 650 350 Q750 500 550 750" stroke="white" stroke-width="0.5" fill="none"/>
+    <ellipse cx="600" cy="200" rx="80" ry="40" stroke="white" stroke-width="0.8" fill="none" transform="rotate(-30 600 200)"/>
+    <ellipse cx="650" cy="350" rx="70" ry="35" stroke="white" stroke-width="0.8" fill="none" transform="rotate(-15 650 350)"/>
+    <ellipse cx="580" cy="500" rx="90" ry="45" stroke="white" stroke-width="0.8" fill="none" transform="rotate(10 580 500)"/>
+    <ellipse cx="530" cy="650" rx="75" ry="38" stroke="white" stroke-width="0.8" fill="none" transform="rotate(-5 530 650)"/>
+    <circle cx="700" cy="150" r="4" stroke="white" stroke-width="1" fill="none"/>
+    <circle cx="720" cy="180" r="3" stroke="white" stroke-width="1" fill="none"/>
+    <circle cx="680" cy="170" r="2" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M400 600 Q450 500 500 400 Q550 300 600 200" stroke="white" stroke-width="0.5" stroke-dasharray="4 8" fill="none"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">100% Natural · Handcrafted · Kerala</div>
+    <h1 class="hero-title">
+      Ancient Herbs,<br><em>Modern</em><br>Beauty
+    </h1>
+    <p class="hero-subtitle">
+      Born in the spice gardens of Kerala. Every product is handcrafted with indigenous herbs, cold-pressed oils, and zero harmful chemicals — purely better for you.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop the Collection</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-product-ring">
+      <div class="ring-outer"></div>
+      <div class="ring-inner"></div>
+      <a href="product.html" class="hero-product-card">
+        <!-- Scroll-synced product animation layers -->
+        <div class="product-anim" id="heroOilAnim" aria-hidden="true">
+          <div class="bottle">
+            <svg class="svg-bottle" width="160" height="220" viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bottleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#1a3a1b"/>
+                  <stop offset="50%" style="stop-color:#2D4A2E"/>
+                  <stop offset="100%" style="stop-color:#0d1e0e"/>
+                </linearGradient>
+              </defs>
+              <!-- Neck -->
+              <rect x="60" y="53" width="40" height="18" rx="4" fill="url(#bottleGrad)"/>
+              <!-- Mouth lip (anchor for liquid start) -->
+              <rect x="64" y="50" width="32" height="6" rx="3" fill="rgba(255,255,255,0.06)"/>
+              <!-- Body -->
+              <rect x="30" y="71" width="100" height="138" rx="12" fill="url(#bottleGrad)"/>
+              <!-- Label area -->
+              <rect x="36" y="90" width="88" height="100" rx="8" fill="rgba(255,255,255,0.06)"/>
+              <!-- Label text (decorative) -->
+              <text x="80" y="120" text-anchor="middle" fill="#C8A45A" font-size="9" font-family="serif" font-style="italic">Katarya</text>
+              <text x="80" y="136" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="7" font-family="sans-serif">Hair Care</text>
+              <text x="80" y="148" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="7" font-family="sans-serif">Oil</text>
+              <!-- Leaf icon -->
+              <ellipse cx="80" cy="165" rx="12" ry="6" fill="none" stroke="#C8A45A" stroke-width="1" transform="rotate(-30 80 165)"/>
+              <line x1="68" y1="165" x2="92" y2="165" stroke="#C8A45A" stroke-width="0.5"/>
+              <!-- Shine -->
+              <rect x="38" y="75" width="4" height="80" rx="2" fill="rgba(255,255,255,0.08)"/>
+              <!-- Bottom highlight -->
+              <rect x="30" y="195" width="100" height="14" rx="6" fill="rgba(0,0,0,0.3)"/>
+            </svg>
+
+            <!-- Liquid is INSIDE .bottle so it anchors to the bottle mouth (not the cap). -->
+            <div class="liquid oil-glow" aria-hidden="true">
+              <svg width="160" height="220" viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="oilGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0f3d2e" stop-opacity="0.92"/>
+                    <stop offset="50%" stop-color="#1f7a5a" stop-opacity="0.92"/>
+                    <stop offset="100%" stop-color="#3bcf8e" stop-opacity="0.9"/>
+                  </linearGradient>
+                  <linearGradient id="oilGloss" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="rgba(230,255,230,0.0)"/>
+                    <stop offset="60%" stop-color="rgba(230,255,230,0.22)"/>
+                    <stop offset="100%" stop-color="rgba(230,255,230,0.0)"/>
+                  </linearGradient>
+                  <filter id="oilSoft" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="blur"/>
+                    <feColorMatrix in="blur" type="matrix"
+                      values="1 0 0 0 0
+                              0 1 0 0 0
+                              0 0 1 0 0
+                              0 0 0 0.95 0" />
+                  </filter>
+                </defs>
+
+                <!-- Mouth center: rect x=64..96, y=50..56 => center (80, 53) -->
+                <!-- Filled ribbon (premium viscous body) -->
+                <path id="heroOilFill"
+                      d="M80 53
+                         C 80 54, 80 55, 80 56
+                         C 80 56, 80 56, 80 56
+                         C 80 56, 80 55, 80 53 Z"
+                      fill="url(#oilGradient)"
+                      opacity="0.92"
+                      filter="url(#oilSoft)"/>
+
+                <!-- Gloss highlight overlay -->
+                <path id="heroOilGloss"
+                      d="M82 53
+                         C 82 54, 82 55, 82 56
+                         C 82 56, 82 56, 82 56
+                         C 82 56, 82 55, 82 53 Z"
+                      fill="url(#oilGloss)"
+                      opacity="0.9"/>
+
+                <g id="heroDroplet" opacity="0">
+                  <path d="M92 206
+                           C 98 214, 98 224, 92 230
+                           C 86 224, 86 214, 92 206Z"
+                        fill="rgba(45, 107, 62, 0.55)"/>
+                  <path d="M94 212
+                           C 96 216, 96 222, 94 226
+                           C 92 222, 92 216, 94 212Z"
+                        fill="rgba(230, 255, 230, 0.18)"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="cap">
+            <svg width="160" height="220" viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#E2C27A"/>
+                  <stop offset="100%" style="stop-color:#8B6914"/>
+                </linearGradient>
+              </defs>
+              <g id="heroCap">
+                <rect x="55" y="10" width="50" height="35" rx="6" fill="url(#capGrad)"/>
+                <rect x="62" y="45" width="36" height="8" rx="2" fill="#C8A45A"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-product-name">Hair Care Oil</div>
+        <div class="hero-product-tag">Purely Better</div>
+      </a>
+
+      <div class="float-pill p1">
+        <span class="float-pill-icon">🌿</span>
+        <span>100% Herbal</span>
+      </div>
+      <div class="float-pill p2">
+        <span class="float-pill-icon">⭐</span>
+        <span>4.9 / 5 Rating</span>
+      </div>
+      <div class="float-pill p3">
+        <span class="float-pill-icon">🧪</span>
+        <span>No Chemicals</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to Explore
+  </div>
+</section>
+
+<!-- ========= TRUST STRIP ========= -->
+<div class="trust-strip">
+  <div class="trust-track">
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Handmade in Kerala</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Zero Parabens & Sulfates</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Cold-Pressed Ingredients</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Cruelty Free</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Indigenous Herbs</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Dermatologically Safe</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> No Artificial Fragrance</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Handmade in Kerala</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Zero Parabens & Sulfates</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Cold-Pressed Ingredients</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Cruelty Free</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Indigenous Herbs</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> Dermatologically Safe</div>
+    <div class="trust-item"><span class="trust-item-icon">✦</span> No Artificial Fragrance</div>
+  </div>
+</div>
+
+<!-- ========= PRODUCTS ========= -->
+<section class="products" id="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-label">Our Collection</div>
+      <h2 class="section-title">Handcrafted for<br>Every Need</h2>
+    </div>
+    <a href="#" class="btn-outline" style="border-color: var(--dark); color: var(--dark);">View All Products</a>
+  </div>
+
+  <div class="products-grid">
+    <!-- Featured -->
+    <a href="product.html" class="product-card featured reveal">
+      <div class="product-img-wrap">
+        <img src="image1.png" alt="Katarva Haircare Oil" loading="lazy">
+        <div class="product-overlay">
+          <button class="product-quick-buy">View Product</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Hair Care</div>
+        <h3 class="product-name">Katarva Haircare Oil</h3>
+        <p class="product-desc">Nature’s touch. Tradition’s care. For stronger, healthier hair.</p>
+        <div class="product-price">₹ 349</div>
+      </div>
+      <div class="product-badge">Bestseller</div>
+    </a>
+
+    <!-- Product 2 -->
+    <a href="product.html" class="product-card reveal reveal-delay-1">
+      <div class="product-img-wrap">
+        <img src="image2.png" alt="Katarva Skincare Oil" loading="lazy">
+        <div class="product-overlay">
+          <button class="product-quick-buy">View Product</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Skin Care</div>
+        <h3 class="product-name">Katarva Skincare Oil</h3>
+        <p class="product-desc">Pure coconut oil + handpicked herbs for a natural glow.</p>
+        <div class="product-price">₹ 299</div>
+      </div>
+    </a>
+
+    <!-- Product 3 -->
+    <a href="product.html" class="product-card reveal reveal-delay-2">
+      <div class="product-img-wrap" style="background:#F0E0D0;">
+        <img src="image3.png" alt="Katarva Beetroot Lip Balm" loading="lazy">
+        <div class="product-overlay">
+          <button class="product-quick-buy">View Product</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Lip Care</div>
+        <h3 class="product-name">Beetroot Tint Lip Balm</h3>
+        <p class="product-desc">Naturally tinted, beautifully nourished — every swipe.</p>
+        <div class="product-price">₹ 279</div>
+      </div>
+      <div class="product-badge" style="background: var(--green2); color: white;">Trending</div>
+    </a>
+
+    <!-- Product 4 -->
+    <a href="product.html" class="product-card reveal reveal-delay-1">
+      <div class="product-img-wrap" style="background: #EEE4D4;">
+        <img src="image4.png" alt="Katarva Haircare Combo" loading="lazy">
+        <div class="product-overlay">
+          <button class="product-quick-buy">View Product</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Hair Routine</div>
+        <h3 class="product-name">Katarva Haircare Combo</h3>
+        <p class="product-desc">Hair oil + shampoo + conditioner — a complete routine, naturally.</p>
+        <div class="product-price">₹ 699</div>
+      </div>
+      <div class="product-badge">Combo</div>
+    </a>
+
+    <!-- Product 5 -->
+    <a href="product.html" class="product-card reveal reveal-delay-2">
+      <div class="product-img-wrap" style="background: #F5ECD4;">
+        <img src="image5.png" alt="Katarva Neem Wood Comb" loading="lazy">
+        <div class="product-overlay">
+          <button class="product-quick-buy">View Product</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Accessories</div>
+        <h3 class="product-name">Neem Wood Comb</h3>
+        <p class="product-desc">Reduces frizz, supports scalp health, no static or breakage.</p>
+        <div class="product-price">₹ 149</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ========= PHILOSOPHY ========= -->
+<section class="philosophy" id="about">
+  <div class="philosophy-grid">
+    <div class="philosophy-left">
+      <div class="section-label reveal" style="color: var(--gold);">Our Philosophy</div>
+      <h2 class="section-title reveal" style="color: var(--white);">
+        Where Ancient<br>Wisdom Meets<br><em style="color: var(--gold); font-style: italic;">Modern Science</em>
+      </h2>
+      <p class="section-sub reveal" style="color: rgba(255,255,255,0.5);">
+        Katarya Herbals was born from a simple belief — that nature holds every answer. We source the finest herbs from Kerala's Western Ghats and formulate each product by hand, preserving the full potency of every ingredient.
+      </p>
+      <div class="philosophy-stats reveal">
+        <div class="stat-card">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Herbal Ingredients</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Harmful Chemicals</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Handcrafted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5★</div>
+          <div class="stat-label">Customer Love</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="philosophy-right reveal">
+      <div class="philosophy-image-stack">
+        <div class="phil-img-main">
+          <!-- SVG herb illustration -->
+          <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="150" r="100" fill="rgba(45,74,46,0.3)"/>
+            <ellipse cx="150" cy="100" rx="40" ry="20" fill="none" stroke="#C8A45A" stroke-width="1.5" transform="rotate(-20 150 100)"/>
+            <ellipse cx="150" cy="100" rx="35" ry="18" fill="none" stroke="rgba(200,164,90,0.3)" stroke-width="1" transform="rotate(20 150 100)"/>
+            <path d="M150 200 Q120 150 150 100 Q180 150 150 200" fill="rgba(45,74,46,0.5)" stroke="#C8A45A" stroke-width="1"/>
+            <path d="M150 200 Q100 170 110 130" fill="rgba(45,74,46,0.3)" stroke="rgba(200,164,90,0.5)" stroke-width="0.8"/>
+            <path d="M150 200 Q200 170 190 130" fill="rgba(45,74,46,0.3)" stroke="rgba(200,164,90,0.5)" stroke-width="0.8"/>
+            <circle cx="150" cy="95" r="8" fill="#C8A45A" opacity="0.6"/>
+            <circle cx="130" cy="85" r="5" fill="#C8A45A" opacity="0.4"/>
+            <circle cx="170" cy="85" r="5" fill="#C8A45A" opacity="0.4"/>
+            <text x="150" y="245" text-anchor="middle" fill="rgba(200,164,90,0.6)" font-size="11" font-family="serif" font-style="italic">Purely Better</text>
+          </svg>
+        </div>
+        <div class="phil-img-accent">
+          <svg width="150" height="150" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="75" cy="75" r="55" fill="rgba(200,164,90,0.1)" stroke="rgba(200,164,90,0.3)" stroke-width="1"/>
+            <path d="M75 30 Q95 50 95 75 Q95 100 75 120 Q55 100 55 75 Q55 50 75 30Z" fill="rgba(45,74,46,0.5)" stroke="#C8A45A" stroke-width="1"/>
+            <line x1="75" y1="30" x2="75" y2="120" stroke="rgba(200,164,90,0.5)" stroke-width="0.8"/>
+            <line x1="55" y1="75" x2="95" y2="75" stroke="rgba(200,164,90,0.3)" stroke-width="0.5"/>
+          </svg>
+        </div>
+        <div class="phil-label">Est. Kerala, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TOP SELLING ========= -->
+<section class="top-selling" id="top-selling">
+  <div class="top-selling-head reveal">
+    <div>
+      <div class="top-selling-kicker">Top Selling</div>
+      <h2 class="top-selling-title">Loved by<br>Customers</h2>
+      <p class="top-selling-sub">Our most-ordered essentials — crafted in small batches and shipped fresh.</p>
+    </div>
+    <a href="#products" class="btn-outline" style="border-color: var(--dark); color: var(--dark);">View All Products</a>
+  </div>
+
+  <div class="ts-grid">
+    <!-- Featured -->
+    <a href="product.html" class="ts-feature reveal">
+      <div class="ts-feature-inner">
+        <div class="ts-feature-copy">
+          <div class="ts-badge"><i></i> Bestseller</div>
+          <h3>Katarva Haircare Oil</h3>
+          <p>Cold-infused herbs + coconut oil for stronger roots, less breakage, and a healthier scalp.</p>
+          <div class="ts-meta">
+            <div class="ts-price">₹ 349</div>
+            <div class="ts-chip">Handcrafted</div>
+            <div class="ts-chip">No chemicals</div>
+          </div>
+        </div>
+        <div class="ts-feature-media" aria-hidden="true">
+          <img src="image1.png" alt="Katarva Haircare Oil" loading="lazy">
+        </div>
+      </div>
+    </a>
+
+    <!-- List -->
+    <div class="ts-list">
+      <a href="product.html" class="ts-item reveal reveal-delay-1">
+        <div class="ts-thumb" aria-hidden="true"><img src="image2.png" alt="" loading="lazy"></div>
+        <div>
+          <h4>Skincare Oil</h4>
+          <p>Lightweight nourishment for daily glow.</p>
+          <div class="ts-row"><span>₹ 299</span><small>Skin care</small></div>
+        </div>
+      </a>
+
+      <a href="product.html" class="ts-item reveal reveal-delay-2">
+        <div class="ts-thumb" aria-hidden="true"><img src="image3.png" alt="" loading="lazy"></div>
+        <div>
+          <h4>Beetroot Tint Lip Balm</h4>
+          <p>Natural tint, soft finish, deep care.</p>
+          <div class="ts-row"><span>₹ 279</span><small>Lip care</small></div>
+        </div>
+      </a>
+
+      <a href="product.html" class="ts-item reveal reveal-delay-1">
+        <div class="ts-thumb" aria-hidden="true"><img src="image4.png" alt="" loading="lazy"></div>
+        <div>
+          <h4>Haircare Combo</h4>
+          <p>A complete routine, naturally balanced.</p>
+          <div class="ts-row"><span>₹ 699</span><small>Routine</small></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========= INGREDIENTS ========= -->
+<section class="nature" id="ingredients">
+  <div class="nature-grid">
+    <div class="ingredient-wheel reveal">
+      <div class="wheel-center">
+        <div class="wheel-center-text">Pure<br>Herbs</div>
+      </div>
+      <div class="wheel-orbit" aria-hidden="true">
+        <div class="wheel-item" style="--angle: 0deg;"><div class="wheel-item-inner"><div class="wheel-item-content"><span class="wheel-icon">🌸</span>Hibiscus</div></div></div>
+        <div class="wheel-item" style="--angle: 60deg;"><div class="wheel-item-inner"><div class="wheel-item-content"><span class="wheel-icon">🍃</span>Neem</div></div></div>
+        <div class="wheel-item" style="--angle: 120deg;"><div class="wheel-item-inner"><div class="wheel-item-content"><span class="wheel-icon">🌾</span>Amla</div></div></div>
+        <div class="wheel-item" style="--angle: 180deg;"><div class="wheel-item-inner"><div class="wheel-item-content"><span class="wheel-icon">🌿</span>Brahmi</div></div></div>
+        <div class="wheel-item" style="--angle: 240deg;"><div class="wheel-item-inner"><div class="wheel-item-content"><span class="wheel-icon">🥥</span>Coconut</div></div></div>
+        <div class="wheel-item" style="--angle: 300deg;"><div class="wheel-item-inner"><div class="wheel-item-content"><span class="wheel-icon">🌱</span>Aloe Vera</div></div></div>
+      </div>
+    </div>
+
+    <div class="nature-right">
+      <div class="section-label reveal">Key Ingredients</div>
+      <h2 class="section-title reveal" style="color: var(--white);">
+        Sourced from the<br>Heart of <em style="color: var(--gold); font-style: italic;">Kerala</em>
+      </h2>
+      <div class="ingredient-list reveal">
+        <div class="ingredient-item">
+          <div class="ingredient-num">01</div>
+          <div class="ingredient-text">
+            <h4>Brahmi & Bhringraj</h4>
+            <p>Ancient Ayurvedic herbs that strengthen hair roots, reduce breakage, and promote dense growth from the scalp.</p>
+          </div>
+        </div>
+        <div class="ingredient-item">
+          <div class="ingredient-num">02</div>
+          <div class="ingredient-text">
+            <h4>Cold-Pressed Coconut Oil</h4>
+            <p>Virgin coconut oil extracted without heat, preserving all lauric acid content for deep nourishment and moisture.</p>
+          </div>
+        </div>
+        <div class="ingredient-item">
+          <div class="ingredient-num">03</div>
+          <div class="ingredient-text">
+            <h4>Hibiscus & Amla</h4>
+            <p>Rich in Vitamin C and antioxidants — naturally conditions hair, prevents greying, and promotes scalp health.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= DEAL OF THE DAY ========= -->
+<section class="deal" id="deal-of-the-day">
+  <div class="deal-wrap">
+    <div class="deal-card reveal">
+      <div class="deal-head">
+        <div class="deal-pill"><i></i> Deal of the Day</div>
+        <div class="deal-pill" style="border-color: rgba(200,164,90,0.26);">Ships today</div>
+      </div>
+      <h2 class="deal-title">Limited-time<br>Offer</h2>
+      <p class="deal-sub">A premium pick at a special price — available today only. Order via WhatsApp for quick delivery.</p>
+
+      <div class="deal-price-row">
+        <div class="deal-price">₹ 349</div>
+        <div class="deal-was">₹ 399</div>
+        <div class="deal-off">Save 12%</div>
+      </div>
+
+      <div class="deal-actions">
+        <a href="product.html" class="btn-primary">View Deal</a>
+        <a href="https://wa.me/919633417774" class="btn-outline" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+    </div>
+
+    <a href="product.html" class="deal-media reveal" aria-label="View Deal product">
+      <img src="image1.png" alt="Deal of the Day — Katarva Haircare Oil" loading="lazy">
+    </a>
+  </div>
+</section>
+
+<!-- ========= HOW IT WORKS ========= -->
+<section class="how-it-works" id="process">
+  <div class="section-label reveal">The Process</div>
+  <h2 class="section-title reveal">From Nature to <em style="color: var(--gold);">You</em></h2>
+  <div class="process-steps">
+    <div class="step-card reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">🌿</div>
+      <h3 class="step-title">Wild Harvest</h3>
+      <p class="step-desc">We source herbs directly from Kerala's forests and organic farms — hand-picked at peak potency.</p>
+    </div>
+    <div class="step-card reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <div class="step-icon">⚗️</div>
+      <h3 class="step-title">Cold Extraction</h3>
+      <p class="step-desc">No heat, no chemicals. Cold-press extraction preserves 100% of active compounds in every drop.</p>
+    </div>
+    <div class="step-card reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <div class="step-icon">🤲</div>
+      <h3 class="step-title">Hand Formulated</h3>
+      <p class="step-desc">Each batch is crafted by hand in small quantities, ensuring uncompromising quality and freshness.</p>
+    </div>
+    <div class="step-card reveal reveal-delay-3">
+      <div class="step-num">04</div>
+      <div class="step-icon">📦</div>
+      <h3 class="step-title">Delivered Fresh</h3>
+      <p class="step-desc">Shipped directly from our Calicut facility — no warehouses, no middlemen, freshness guaranteed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TESTIMONIALS ========= -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header">
+    <div class="section-label">Customer Love</div>
+    <h2 class="section-title" style="color: var(--white);">Real Results, Real People</h2>
+  </div>
+  <div class="testi-track-wrap">
+    <div class="testi-track">
+      <!-- Set 1 -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I've tried so many hair oils from big brands — nothing worked like Katarya. My hairfall reduced in 3 weeks. Absolutely genuine product."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya Nair</div>
+            <div class="testi-loc">Thiruvananthapuram, Kerala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The skincare oil completely cleared my back acne within a month. I was skeptical of handmade products but Katarya changed my mind forever."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Anjali Menon</div>
+            <div class="testi-loc">Ernakulam, Kerala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ordered the night cream on a whim. Three weeks later my friends are asking what I'm using for my skin. The results speak for themselves!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Meera Suresh</div>
+            <div class="testi-loc">Kozhikode, Kerala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Delivery was super fast and packaging is so premium. The wooden comb plus hair oil combo — my scalp hasn't felt this good in years. 100% recommend."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rahul K</div>
+            <div class="testi-loc">Palakkad, Kerala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Finally a Malayalam brand that competes with Indulekha in quality but beats them in authenticity. The ingredients are so clean and the fragrance is divine."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Saranya Pillai</div>
+            <div class="testi-loc">Thrissur, Kerala</div>
+          </div>
+        </div>
+      </div>
+      <!-- Duplicate for loop -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I've tried so many hair oils from big brands — nothing worked like Katarya. My hairfall reduced in 3 weeks. Absolutely genuine product."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya Nair</div>
+            <div class="testi-loc">Thiruvananthapuram, Kerala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The skincare oil completely cleared my back acne within a month. I was skeptical of handmade products but Katarya changed my mind forever."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Anjali Menon</div>
+            <div class="testi-loc">Ernakulam, Kerala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ordered the night cream on a whim. Three weeks later my friends are asking what I'm using for my skin. The results speak for themselves!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Meera Suresh</div>
+            <div class="testi-loc">Kozhikode, Kerala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Delivery was super fast and packaging is so premium. The wooden comb plus hair oil combo — my scalp hasn't felt this good in years. 100% recommend."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rahul K</div>
+            <div class="testi-loc">Palakkad, Kerala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Finally a Malayalam brand that competes with Indulekha in quality but beats them in authenticity. The ingredients are so clean and the fragrance is divine."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Saranya Pillai</div>
+            <div class="testi-loc">Thrissur, Kerala</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= WHY KATARYA ========= -->
+<section class="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-label reveal">Why Katarya</div>
+      <h2 class="section-title reveal">Different<br>by Design</h2>
+      <p class="section-sub reveal" style="margin-top: 16px;">We don't manufacture at scale. We handcraft with intention. Every bottle is a promise of purity.</p>
+    </div>
+    <div class="why-features reveal">
+      <div class="why-card">
+        <div class="why-icon">🌿</div>
+        <h4 class="why-title">No Harmful Additives</h4>
+        <p class="why-desc">Zero parabens, SLS, mineral oils, or synthetic fragrances. What you see is what you get.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤲</div>
+        <h4 class="why-title">Truly Handmade</h4>
+        <p class="why-desc">Not factory-made. Every batch is crafted in small quantities by real hands with real care.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌱</div>
+        <h4 class="why-title">Kerala's Best Herbs</h4>
+        <p class="why-desc">Direct sourcing from organic farms and wild forests of the Western Ghats.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h4 class="why-title">Honest Pricing</h4>
+        <p class="why-desc">Premium quality without the premium markup. No influencer taxes, just pure value.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🚚</div>
+        <h4 class="why-title">Fast Delivery</h4>
+        <p class="why-desc">Order via WhatsApp and receive in 2–4 business days anywhere across India.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">♻️</div>
+        <h4 class="why-title">Eco-Conscious</h4>
+        <p class="why-desc">Minimal, recyclable packaging. We believe in leaving nature better than we found it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CTA BANNER ========= -->
+<section class="cta-banner">
+  <div class="section-label">Ready to Transform?</div>
+  <h2 class="cta-title reveal">
+    Start Your<br><em>Natural Beauty</em><br>Journey Today
+  </h2>
+  <p class="cta-sub reveal">Order via WhatsApp and experience the difference that authentic, handcrafted herbal care makes.</p>
+  <div class="cta-actions reveal">
+    <a href="https://wa.me/919633417774" class="btn-primary" target="_blank">Order on WhatsApp</a>
+    <a href="product.html" class="btn-outline">Explore Products</a>
+  </div>
+</section>
+
+<!-- ========= INSTAGRAM ========= -->
+<section class="insta">
+  <div class="insta-header reveal">
+    <div class="section-label">Follow Our Journey</div>
+    <h2 class="section-title">@katarya_herbals</h2>
+  </div>
+  <div class="insta-grid reveal">
+    <!-- 6 instagram-style squares -->
+    <div class="insta-item">
+      <img class="insta-bg" src="image1.png" alt="Katarva Haircare Oil" loading="lazy">
+      <div class="insta-over">📸</div>
+    </div>
+    <div class="insta-item">
+      <img class="insta-bg" src="image2.png" alt="Katarva Skincare Oil" loading="lazy">
+      <div class="insta-over">📸</div>
+    </div>
+    <div class="insta-item">
+      <img class="insta-bg" src="image3.png" alt="Katarva Beetroot Tint Lip Balm" loading="lazy">
+      <div class="insta-over">📸</div>
+    </div>
+    <div class="insta-item">
+      <img class="insta-bg" src="image4.png" alt="Katarva Haircare Combo" loading="lazy">
+      <div class="insta-over">📸</div>
+    </div>
+    <div class="insta-item">
+      <img class="insta-bg" src="image5.png" alt="Katarva Neem Wood Comb" loading="lazy">
+      <div class="insta-over">📸</div>
+    </div>
+    <div class="insta-item">
+      <img class="insta-bg" src="image1.png" alt="Katarva Haircare Oil" loading="lazy">
+      <div class="insta-over">📸</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Katar<span>ya</span></div>
+      <div class="footer-tagline">Purely Better · Purely Natural</div>
+      <div class="footer-contact">
+        📍 Calicut (Kozhikode), Kerala, India<br>
+        📞 <a href="tel:+919633417774">+91 96334 17774</a><br>
+        💬 <a href="https://wa.me/919633417774">WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li>Haircare Oil</li>
+        <li>Skincare Oil</li>
+        <li>Beetroot Tint Lip Balm</li>
+        <li>Haircare Combo</li>
+        <li>Neem Wood Comb</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li>Our Story</li>
+        <li>Ingredients</li>
+        <li>How We Make It</li>
+        <li>Sustainability</li>
+        <li>Reviews</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li>Order on WhatsApp</li>
+        <li>Shipping Info</li>
+        <li>Returns Policy</li>
+        <li>FAQ</li>
+        <li>Contact Us</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Katarya Herbals. All rights reserved. Made with ♥ in Kerala.</span>
+    <div class="social-links">
+      <a href="#" class="social-link">𝕏</a>
+      <a href="#" class="social-link">📷</a>
+      <a href="https://wa.me/919633417774" class="social-link">💬</a>
+      <a href="#" class="social-link">▶</a>
+    </div>
+  </div>
+</footer>
+
+<!-- GSAP (ScrollTrigger) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '56px'; ring.style.height = '56px'; ring.style.transform += ' translate(-10px,-10px)'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Mobile nav
+  const navbar = document.getElementById('navbar');
+  const navToggle = document.getElementById('navToggle');
+  const navBackdrop = document.getElementById('navBackdrop');
+  function setNavOpen(open) {
+    navbar.classList.toggle('nav-open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  navToggle.addEventListener('click', () => setNavOpen(!navbar.classList.contains('nav-open')));
+  navBackdrop.addEventListener('click', () => setNavOpen(false));
+  document.querySelectorAll('#nav-menu a').forEach(a => {
+    a.addEventListener('click', () => setNavOpen(false));
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 992) setNavOpen(false);
+  });
+
+  // ========= HERO: scroll-synced bottle + cap + viscous liquid =========
+  (function initHeroOilScrollAnim() {
+    const hero = document.querySelector('.hero');
+    const stage = document.getElementById('heroOilAnim');
+    if (!hero || !stage) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobileLike = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse), (max-width: 640px)').matches;
+    if (prefersReduced) return;
+    if (!window.gsap || !window.ScrollTrigger) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const bottle = stage.querySelector('.bottle');
+    const cap = stage.querySelector('.cap');
+    // Liquid is inside .bottle (so it follows bottle tilt, never cap motion)
+    const liquidWrap = bottle ? bottle.querySelector('.liquid') : null;
+    const oilFill = stage.querySelector('#heroOilFill');
+    const oilGloss = stage.querySelector('#heroOilGloss');
+    const droplet = stage.querySelector('#heroDroplet');
+
+    // Ensure transform origins feel like real hinge/center-of-mass
+    gsap.set(stage, { transformPerspective: 900 });
+    gsap.set(bottle, { transformOrigin: '50% 86%', rotateZ: 0, rotateX: 0, rotateY: 0 });
+    gsap.set(cap, { transformOrigin: '44% 30%', rotateZ: 0, x: 0, y: 0 });
+    // Liquid is anchored to the bottle mouth (x=80, y=53 in a 160x220 viewBox => 50% 24.09%)
+    if (!isMobileLike && liquidWrap) gsap.set(liquidWrap, { transformOrigin: '50% 24.09%', rotateZ: 0, x: 0, y: 0 });
+
+    // Oil: filled ribbon for premium viscosity (no stroke-dash needed).
+    function norm(dx, dy) {
+      const m = Math.hypot(dx, dy) || 1;
+      return { x: dx / m, y: dy / m };
+    }
+
+    function buildOilRibbon(p, wobble = 0) {
+      const sx = 80, sy = 53; // mouth anchor
+
+      // Main centerline bend (down-left)
+      const left = -120 * p;
+      const down = 170 * p;
+
+      // Viscous micro-wave
+      const w = wobble * (0.55 + 0.45 * p);
+
+      // Centerline (two cubics)
+      const c1 = { x: sx - (10 + 28 * p) + w * 0.6, y: sy + (26 + 18 * p) + w * 0.25 };
+      const c2 = { x: sx + (18 - 22 * p) + w * 0.3, y: sy + (44 + 30 * p) - w * 0.35 };
+      const m1 = { x: sx + (-6 - 44 * p) + w * 0.2, y: sy + (62 + 52 * p) };
+      const c3 = { x: sx + (-26 - 62 * p) - w * 0.5, y: sy + (86 + 46 * p) + w * 0.35 };
+      const c4 = { x: sx + (-60 - 86 * p) - w * 0.2, y: sy + (118 + 62 * p) - w * 0.25 };
+      const e = { x: sx + left, y: sy + down };
+
+      // Thickness: thick at top, slightly taper at bottom
+      const topW = 14 - 2 * (1 - p);   // ~12..14
+      const midW = 12 + 2 * p;         // ~12..14
+      const botW = 8 + 2 * p;          // ~8..10
+
+      // Local normals (perpendicular to tangent)
+      const t0 = norm(c1.x - sx, c1.y - sy);
+      const n0 = { x: -t0.y, y: t0.x };
+      const t1 = norm(m1.x - c2.x, m1.y - c2.y);
+      const n1 = { x: -t1.y, y: t1.x };
+      const t2 = norm(e.x - c4.x, e.y - c4.y);
+      const n2 = { x: -t2.y, y: t2.x };
+
+      // Offsets for left/right edges
+      const sL = { x: sx + n0.x * (topW / 2), y: sy + n0.y * (topW / 2) };
+      const sR = { x: sx - n0.x * (topW / 2), y: sy - n0.y * (topW / 2) };
+
+      const mL = { x: m1.x + n1.x * (midW / 2), y: m1.y + n1.y * (midW / 2) };
+      const mR = { x: m1.x - n1.x * (midW / 2), y: m1.y - n1.y * (midW / 2) };
+
+      const eL = { x: e.x + n2.x * (botW / 2), y: e.y + n2.y * (botW / 2) };
+      const eR = { x: e.x - n2.x * (botW / 2), y: e.y - n2.y * (botW / 2) };
+
+      // Offset control points (kept close to centerline; feels viscous, not paper-ribbon)
+      const c1L = { x: c1.x + n0.x * (topW / 2), y: c1.y + n0.y * (topW / 2) };
+      const c2L = { x: c2.x + n1.x * (midW / 2), y: c2.y + n1.y * (midW / 2) };
+      const c3L = { x: c3.x + n1.x * (midW / 2), y: c3.y + n1.y * (midW / 2) };
+      const c4L = { x: c4.x + n2.x * (botW / 2), y: c4.y + n2.y * (botW / 2) };
+
+      const c1R = { x: c1.x - n0.x * (topW / 2), y: c1.y - n0.y * (topW / 2) };
+      const c2R = { x: c2.x - n1.x * (midW / 2), y: c2.y - n1.y * (midW / 2) };
+      const c3R = { x: c3.x - n1.x * (midW / 2), y: c3.y - n1.y * (midW / 2) };
+      const c4R = { x: c4.x - n2.x * (botW / 2), y: c4.y - n2.y * (botW / 2) };
+
+      // Closed filled shape: left edge down, right edge back up
+      return [
+        `M ${sL.x} ${sL.y}`,
+        `C ${c1L.x} ${c1L.y}, ${c2L.x} ${c2L.y}, ${mL.x} ${mL.y}`,
+        `C ${c3L.x} ${c3L.y}, ${c4L.x} ${c4L.y}, ${eL.x} ${eL.y}`,
+        `L ${eR.x} ${eR.y}`,
+        `C ${c4R.x} ${c4R.y}, ${c3R.x} ${c3R.y}, ${mR.x} ${mR.y}`,
+        `C ${c2R.x} ${c2R.y}, ${c1R.x} ${c1R.y}, ${sR.x} ${sR.y}`,
+        'Z'
+      ].join(' ');
+    }
+
+    function buildOilGloss(p, wobble = 0) {
+      // Slightly inset version of the fill for a “wet” highlight strip
+      // (cheaper than computing an actual offset curve; reads premium once animated)
+      const d = buildOilRibbon(p, wobble).replace(/-?\d+(\.\d+)?/g, (num, idx, str) => num);
+      return d;
+    }
+
+    if (!isMobileLike && oilFill && liquidWrap) {
+      gsap.set(liquidWrap, { opacity: 0 });
+      if (droplet) gsap.set(droplet, { opacity: 0, y: -8, x: 0, scale: 0.7, transformOrigin: '50% 50%' });
+    }
+
+    // Scroll range: pin hero for a premium, controllable sequence
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.out' },
+      scrollTrigger: {
+        trigger: hero,
+        start: 'top top',
+        // Hero-only range: animation plays while hero scrolls through, then releases cleanly
+        end: 'bottom top',
+        scrub: 1, // slight inertia both directions
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true
+      }
+    });
+
+    // Bottle: tilt left + subtle depth parallax
+    tl.to(bottle, {
+      rotateZ: -20,
+      rotateY: -6,
+      rotateX: 3,
+      x: -10,
+      y: 6,
+      duration: 1
+    }, 0);
+
+    // Cap: open with slight "lift + slide right" and a hinge-y rotation
+    tl.to(cap, {
+      rotateZ: -82,
+      x: 18,
+      y: -20,
+      duration: 0.78
+    }, 0.08);
+
+    // Oil: viscous start lag + filled ribbon morph (in bottle space).
+    if (!isMobileLike && oilFill && liquidWrap) {
+      const state = { p: 0 };
+
+      // Viscosity: tiny lag between tilt and first pour (feels heavy)
+      tl.to(liquidWrap, { opacity: 1, duration: 0.18, ease: 'power3.out' }, 0.3);
+
+      // Path morph + draw in one scrubbed tween (reverses perfectly)
+      tl.to(state, {
+        p: 1,
+        duration: 1,
+        ease: 'power3.out',
+        onUpdate: () => {
+          // Viscous “lag”: ease progress slightly so the stream trails the bottle motion
+          const p = gsap.parseEase('power2.out')(state.p);
+          const wobble = Math.sin((p * 10.5) + (state.p * 2.2)) * 2.2;
+
+          const dFill = buildOilRibbon(p, wobble);
+          oilFill.setAttribute('d', dFill);
+
+          if (oilGloss) {
+            // Lighter wobble for gloss so it “floats” slightly above the body
+            const dG = buildOilRibbon(p, wobble * 0.45);
+            oilGloss.setAttribute('d', dG);
+          }
+        }
+      }, 0.32);
+
+      // Droplet: detach toward down-left near the end
+      if (droplet) {
+        tl.to(droplet, { opacity: 1, duration: 0.18 }, 0.78);
+        tl.to(droplet, { x: -18, y: 18, scale: 1, duration: 0.42, ease: 'power2.out' }, 0.78);
+        tl.to(droplet, { opacity: 0, duration: 0.18 }, 0.94);
+      }
+    }
+
+    // Cleanup on resize (ScrollTrigger will refresh)
+    ScrollTrigger.addEventListener('refreshInit', () => {
+      gsap.set(stage, { clearProps: 'transform' });
+    });
+    ScrollTrigger.refresh();
+  })();
+</script>
+</body>
+</html>
